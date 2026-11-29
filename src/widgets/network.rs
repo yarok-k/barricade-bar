@@ -5,7 +5,7 @@ use std::thread;
 use std::time::Duration;
 use barricade_sdk::widget_manage::widget::WidgetTrait;
 
-use crate::lib::network::{ConnectionStates, ConnectionTypes, Device, Network as NetworkLib};
+use barricade_sdk::system_connect::network::{ConnectionStates, ConnectionTypes, Device, Network as NetworkLib};
 
 const POLL_INTERVAL: Duration = Duration::from_secs(2);
 const OFFLINE_ICON: &str = "network-offline-symbolic";

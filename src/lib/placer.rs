@@ -4,7 +4,7 @@ use anyhow::{Result, Ok};
 
 use gtk::prelude::*;
 
-use crate::lib::core::element::BuiltWidget;
+use crate::lib::element::BuiltWidget;
 use barricade_sdk::widget_manage::widget::WidgetTrait;
 
 use crate::widgets::battery::Battery;
