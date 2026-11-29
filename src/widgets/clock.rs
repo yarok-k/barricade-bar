@@ -1,7 +1,7 @@
 use anyhow::Result;
 use gtk::prelude::*;
 use std::cell::RefCell;
-use barricade_sdk::widget_manage::widget::WidgetTrait;
+use barricade_sdk::widget_manage::widget::ActionWidgetTrait;
 
 #[derive(Clone)]
 pub struct Clock {
@@ -10,7 +10,7 @@ pub struct Clock {
     pub time: RefCell<String>,
 }
 
-impl WidgetTrait for Clock {
+impl ActionWidgetTrait for Clock {
     fn new(popup: Option<String>) -> Result<Self> {
         let (container, trigger) = Self::make_trigger();
         let text = gtk::Label::new(Some("00:00:00"));

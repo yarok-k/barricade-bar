@@ -3,7 +3,7 @@ use gtk::prelude::*;
 use std::sync::{Mutex, Once};
 use std::thread;
 use std::time::Duration;
-use barricade_sdk::widget_manage::widget::WidgetTrait;
+use barricade_sdk::widget_manage::widget::ActionWidgetTrait;
 
 use barricade_sdk::system_connect::network::{ConnectionStates, ConnectionTypes, Device, Network as NetworkLib};
 
@@ -78,7 +78,7 @@ impl Network {
     }
 }
 
-impl WidgetTrait for Network {
+impl ActionWidgetTrait for Network {
     fn new(popup: Option<String>) -> Result<Self> {
         Self::start_poller();
         let (container, trigger) = Self::make_trigger();

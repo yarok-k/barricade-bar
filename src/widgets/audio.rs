@@ -5,7 +5,7 @@ use gtk::glib::clone;
 use gtk::prelude::*;
 use anyhow::Result;
 use std::cell::RefCell;
-use barricade_sdk::widget_manage::widget::WidgetTrait;
+use barricade_sdk::widget_manage::widget::ActionWidgetTrait;
 
 
 
@@ -16,7 +16,7 @@ pub struct Audio {
     pub text: gtk::Label,
 }
 
-impl WidgetTrait for Audio {
+impl ActionWidgetTrait for Audio {
     fn new(popup: Option<String>) -> Result<Self> {
         let (container, trigger) = Self::make_trigger();
 
@@ -61,7 +61,7 @@ impl WidgetTrait for Audio {
 
         self.text.set_label(&format!("{}%", Lib::get_volume()));
         self.indicator.set_from_icon_name(
-            Some(Lib::get_sink_icon_name()),
+            Some(Lib::get_icon_name()),
             gtk::IconSize::Button,
         );
         Ok(())

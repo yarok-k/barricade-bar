@@ -4,7 +4,7 @@ use gtk::glib::clone;
 use gtk::prelude::*;
 
 use barricade_sdk::system_connect::battery::Battery as Lib;
-use barricade_sdk::widget_manage::widget::WidgetTrait;
+use barricade_sdk::widget_manage::widget::ActionWidgetTrait;
 
 #[derive(Clone)]
 pub struct Battery {
@@ -13,7 +13,7 @@ pub struct Battery {
     text: gtk::Label,
 }
 
-impl WidgetTrait for Battery {
+impl ActionWidgetTrait for Battery {
     fn new(popup: Option<String>) -> Result<Self> {
         let (container, trigger) = Self::make_trigger();
 

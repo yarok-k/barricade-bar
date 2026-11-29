@@ -328,7 +328,7 @@ dependencies = [
 [[package]]
 name = "barricade-sdk"
 version = "0.1.0"
-source = "git+https://github.com/yarok-k/barricade-sdk.git?branch=master#cf2ea86bdb11b9bb7674c08acd8218c9ca27ab83"
+source = "git+https://github.com/yarok-k/barricade-sdk.git?branch=master#f002083497440aa8168e2182dede976046dfadc7"
 dependencies = [
  "anyhow",
  "dbus",
