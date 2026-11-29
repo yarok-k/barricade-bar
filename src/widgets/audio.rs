@@ -1,11 +1,12 @@
-use crate::lib::audio::AudioSinkLib as AudioLib;
+use barricade_sdk::system_connect::audio::AudioSink as Lib;
 use gtk::gdk::keys::constants::Option;
 use gtk::glib;
 use gtk::glib::clone;
 use gtk::prelude::*;
 use anyhow::Result;
 use std::cell::RefCell;
-use crate::lib::core::widget::WidgetTrait;
+use barricade_sdk::widget_manage::widget::WidgetTrait;
+
 
 
 #[derive(Clone)]
@@ -58,9 +59,9 @@ impl WidgetTrait for Audio {
     }
     fn update(&mut self) -> Result<()> {
 
-        self.text.set_label(&format!("{}%", AudioLib::get_volume()));
+        self.text.set_label(&format!("{}%", Lib::get_volume()));
         self.indicator.set_from_icon_name(
-            Some(AudioLib::get_sink_icon_name()),
+            Some(Lib::get_sink_icon_name()),
             gtk::IconSize::Button,
         );
         Ok(())

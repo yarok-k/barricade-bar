@@ -309,6 +309,7 @@ name = "barricade-bar"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "barricade-sdk",
  "chrono",
  "clap 4.6.7",
  "dbus",
@@ -316,12 +317,26 @@ dependencies = [
  "gtk",
  "gtk-layer-shell",
  "ksni",
- "niri-ipc",
  "nmrs",
  "pollster",
  "serde",
  "serde_yaml",
  "stray",
+ "tokio",
+]
+
+[[package]]
+name = "barricade-sdk"
+version = "0.1.0"
+source = "git+https://github.com/yarok-k/barricade-sdk.git?branch=master#cf2ea86bdb11b9bb7674c08acd8218c9ca27ab83"
+dependencies = [
+ "anyhow",
+ "dbus",
+ "gtk",
+ "niri-ipc",
+ "nmrs",
+ "serde",
+ "serde_yaml",
  "tokio",
 ]
 

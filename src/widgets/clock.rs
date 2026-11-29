@@ -1,7 +1,7 @@
 use anyhow::Result;
 use gtk::prelude::*;
 use std::cell::RefCell;
-use crate::lib::core::widget::WidgetTrait;
+use barricade_sdk::widget_manage::widget::WidgetTrait;
 
 #[derive(Clone)]
 pub struct Clock {

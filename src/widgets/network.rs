@@ -3,8 +3,8 @@ use gtk::prelude::*;
 use std::sync::{Mutex, Once};
 use std::thread;
 use std::time::Duration;
+use barricade_sdk::widget_manage::widget::WidgetTrait;
 
-use crate::lib::core::widget::WidgetTrait;
 use crate::lib::network::{ConnectionStates, ConnectionTypes, Device, Network as NetworkLib};
 
 const POLL_INTERVAL: Duration = Duration::from_secs(2);

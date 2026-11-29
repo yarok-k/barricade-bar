@@ -1,22 +1,20 @@
-use anyhow::Result;
+use anyhow::{Result,Error};
 use gtk::glib;
 use gtk::glib::clone;
 use gtk::prelude::*;
 
-use crate::lib::battery::BatteryLib;
-use crate::lib::core::widget::WidgetTrait;
+use barricade_sdk::system_connect::battery::Battery as Lib;
+use barricade_sdk::widget_manage::widget::WidgetTrait;
 
 #[derive(Clone)]
 pub struct Battery {
     pub trigger: gtk::Button,
     indicator: gtk::Image,
     text: gtk::Label,
-    battery_lib: BatteryLib,
 }
 
 impl WidgetTrait for Battery {
     fn new(popup: Option<String>) -> Result<Self> {
-        let battery_lib = BatteryLib::new();
         let (container, trigger) = Self::make_trigger();
 
         let indicator = gtk::Image::builder()
@@ -55,22 +53,19 @@ impl WidgetTrait for Battery {
         Ok(Self {
             trigger,
             indicator,
-            // revealer,
             text,
-            battery_lib,
         })
     }
     fn update(&mut self) -> Result<()> {
-        self.battery_lib.update()?;
-        if self.battery_lib.capacity == -1 {
+        if Lib::get_capacity()? == -1 {
             self.trigger.set_visible(false);
             return Ok(());
         } else {
             self.trigger.set_visible(true);
             self.text
-                .set_label(&format!("{}%", self.battery_lib.capacity));
+                .set_label(&format!("{}%", Lib::get_capacity()?.to_string()));
             self.indicator.set_from_icon_name(
-                Some(&self.battery_lib.get_icon_name().to_string()),
+                Some(&Lib::get_icon_name()?),
                 gtk::IconSize::Button,
             );
         }

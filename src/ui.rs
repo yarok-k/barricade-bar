@@ -1,7 +1,8 @@
 use gtk::prelude::*;
 use std::cell::RefCell;
 use std::rc::Rc;
-use crate::lib::core::placer::{Placer, ElementPos};
+use crate::lib::core::placer::Placer;
+use barricade_sdk::widget_manage::parcer::ElementPos;
 pub struct Ui {}
 
 impl Ui {

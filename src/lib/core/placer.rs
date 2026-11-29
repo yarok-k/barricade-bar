@@ -5,7 +5,7 @@ use anyhow::{Result, Ok};
 use gtk::prelude::*;
 
 use crate::lib::core::element::BuiltWidget;
-use crate::lib::core::widget::WidgetTrait;
+use barricade_sdk::widget_manage::widget::WidgetTrait;
 
 use crate::widgets::battery::Battery;
 use crate::widgets::network::Network;
@@ -15,8 +15,7 @@ use crate::widgets::{
     layout::Layout,
 };
 
-use super::parcer::{modified_time, ElementType, Parser};
-pub use super::parcer::ElementPos;
+use barricade_sdk::widget_manage::parcer::{modified_time, ElementType,ElementPos, Parser};
 
 pub struct Placer {
     pub widgets: HashMap<ElementPos, Vec<BuiltWidget>>,

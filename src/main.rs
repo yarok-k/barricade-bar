@@ -7,7 +7,8 @@ use gtk::prelude::*;
 use gtk::{CssProvider, StyleContext, Application, ApplicationWindow, glib, gdk};
 
 use ui::Ui;
-use lib::core::{parcer::{modified_time, Parser},flags::parse_flags};
+use lib::core::flags::parse_flags;
+use barricade_sdk::widget_manage::parcer::{Parser,modified_time};
 
 mod lib;
 mod ui;
