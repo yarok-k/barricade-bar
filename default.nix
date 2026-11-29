@@ -20,7 +20,12 @@ rustPlatform.buildRustPackage {
     ];
   };
 
-  cargoLock.lockFile = ./Cargo.lock;
+  cargoLock = {
+      lockFile = ./Cargo.lock;
+      outputHashes = {
+        "barricade-sdk-0.1.0" = lib.fakeHash;
+      };
+    };
 
   nativeBuildInputs = with pkgs; [
     pkg-config
