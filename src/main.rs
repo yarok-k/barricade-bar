@@ -23,6 +23,7 @@ fn main() -> Result<(), anyhow::Error> {
         AppType::Panel,
         gtk_layer_shell::Layer::Top,
         Anchor::TopFulscreen,
+        0
     );
     barricade.run_panel(args.update, |win, gtk_app, display_cfg| {
         let _ = display_cfg;
