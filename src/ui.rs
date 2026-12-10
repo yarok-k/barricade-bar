@@ -4,6 +4,7 @@ use std::rc::Rc;
 use crate::lib::placer::Placer;
 use barricade_sdk::widget_manage::parcer::ElementPos;
 use barricade_sdk::window_manage::ui::UiTemplate;
+use barricade_sdk::widget_manage::widget::WidgetTrait;
 
 pub struct Ui {}
 
@@ -14,7 +15,7 @@ impl UiTemplate for Ui {
     ) -> Result<Self, Box<dyn std::error::Error>> {
         // создадим контейнер для добавления в него всей остальной порнографии
         // применим grid чтобы можно было ровно рапсполложить элементы слева, справа и по центру
-        let main_container = Self::create_container("barricade_statusbar_background".to_string());
+        let main_container = Self::create_container("barricade_statusbar_background".to_string(),window);
         // генерируем контейнеры для расположения в них виджетов, далее обращаемся только к ним
         let left_container = gtk::Box::new(gtk::Orientation::Horizontal, 0);
         left_container.set_halign(gtk::Align::Start);
@@ -37,7 +38,8 @@ impl UiTemplate for Ui {
         let placer = Placer::new(&containers)?;
         // управление таймерами
 
-        let timeout_structs = Vec![Rc::new(RefCell::new(placer))];
+        let timeout_structs: Vec<Rc<RefCell<dyn WidgetTrait>>> = vec![
+            Rc::new(RefCell::new(placer)) as Rc<RefCell<dyn WidgetTrait>>,];
         Self::add_timeout(500, timeout_structs);
         Ok(Self {})
     }

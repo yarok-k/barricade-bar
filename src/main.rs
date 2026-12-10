@@ -9,6 +9,7 @@ use gtk::{CssProvider, StyleContext, Application, ApplicationWindow, glib, gdk};
 use ui::Ui;
 use barricade_sdk::widget_manage::parcer::{Parser,modified_time};
 use barricade_sdk::window_manage::app::{BarricadeApp,Anchor,AppType};
+use barricade_sdk::window_manage::ui::UiTemplate;
 
 mod lib;
 mod ui;

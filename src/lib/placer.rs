@@ -14,8 +14,6 @@ use crate::widgets::{
     audio::Audio,
     layout::Layout,
 };
-use barricade_sdk::widget_manage::widget::WidgetTrait;
-
 use barricade_sdk::widget_manage::parcer::{modified_time, ElementType,ElementPos, Parser};
 
 pub struct Placer {
@@ -28,7 +26,14 @@ pub struct Placer {
 }
 
 impl WidgetTrait for Placer {
-    fn new(containers: &[(ElementPos, &gtk::Box)]) -> Result<Self> {
+    fn update(&mut self) -> Result<()> {
+        self.reload_if_changed();
+        self.update_widgets();
+        Ok(())
+    }
+}
+impl Placer {
+    pub fn new(containers: &[(ElementPos, &gtk::Box)]) -> Result<Self> {
         let mut placer = Self {
             widgets: HashMap::new(),
             containers: containers
@@ -42,15 +47,6 @@ impl WidgetTrait for Placer {
         placer.rebuild()?;
         Ok(placer)
     }
-
-
-    fn update(&mut self) -> Result<()> {
-        self.reload_if_changed();
-        self.update_widgets();
-        Ok(())
-    }
-}
-impl Placer{
     // Читает конфиг, собирает виджеты и раскладывает их по контейнерам.
     // Старые виджеты заменяются только после успешной сборки новых,
     // поэтому при ошибке в конфиге бар остаётся прежним.
@@ -64,7 +60,7 @@ impl Placer{
         for (pos, specs) in config.elements {
             let mut built_list = Vec::new();
             for spec in specs {
-                built_list.push(self.widget_assembler(&spec.kind, spec.command)?);
+                built_list.push(Self::widget_assembler(&spec.kind, spec.command)?);
             }
             widgets.insert(pos, built_list);
         }
