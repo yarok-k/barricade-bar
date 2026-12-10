@@ -3,20 +3,18 @@ use std::cell::RefCell;
 use std::rc::Rc;
 use crate::lib::placer::Placer;
 use barricade_sdk::widget_manage::parcer::ElementPos;
+use barricade_sdk::window_manage::ui::UiTemplate;
+
 pub struct Ui {}
 
-impl Ui {
-    pub fn new(
+impl UiTemplate for Ui {
+    fn new(
         window: &gtk::ApplicationWindow,
         app: &gtk::Application,
     ) -> Result<Self, Box<dyn std::error::Error>> {
         // создадим контейнер для добавления в него всей остальной порнографии
         // применим grid чтобы можно было ровно рапсполложить элементы слева, справа и по центру
-        let main_container = gtk::Grid::new();
-        main_container.set_column_homogeneous(true);
-        main_container.set_hexpand(true);
-        main_container.style_context().add_class("barricade_statusbar_background");
-        window.add(&main_container);
+        let main_container = Self::create_container("barricade_statusbar_background".to_string());
         // генерируем контейнеры для расположения в них виджетов, далее обращаемся только к ним
         let left_container = gtk::Box::new(gtk::Orientation::Horizontal, 0);
         left_container.set_halign(gtk::Align::Start);
@@ -39,14 +37,8 @@ impl Ui {
         let placer = Placer::new(&containers)?;
         // управление таймерами
 
-        let placer_rc = Rc::new(RefCell::new(placer));
-        gtk::glib::timeout_add_local(std::time::Duration::from_millis(500), move || {
-            let mut placer = placer_rc.borrow_mut();
-            // подхватываем изменения конфига на лету
-            placer.reload_if_changed();
-            let _ = placer.update_widgets();
-            gtk::glib::ControlFlow::Continue
-        });
+        let timeout_structs = Vec![Rc::new(RefCell::new(placer))];
+        Self::add_timeout(500, timeout_structs);
         Ok(Self {})
     }
 }

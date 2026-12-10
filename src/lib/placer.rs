@@ -14,6 +14,7 @@ use crate::widgets::{
     audio::Audio,
     layout::Layout,
 };
+use barricade_sdk::widget_manage::widget::WidgetTrait;
 
 use barricade_sdk::widget_manage::parcer::{modified_time, ElementType,ElementPos, Parser};
 
@@ -26,8 +27,8 @@ pub struct Placer {
     config_mtime: Option<SystemTime>,
 }
 
-impl Placer {
-    pub fn new(containers: &[(ElementPos, &gtk::Box)]) -> Result<Self> {
+impl WidgetTrait for Placer {
+    fn new(containers: &[(ElementPos, &gtk::Box)]) -> Result<Self> {
         let mut placer = Self {
             widgets: HashMap::new(),
             containers: containers
@@ -42,6 +43,14 @@ impl Placer {
         Ok(placer)
     }
 
+
+    fn update(&mut self) -> Result<()> {
+        self.reload_if_changed();
+        self.update_widgets();
+        Ok(())
+    }
+}
+impl Placer{
     // Читает конфиг, собирает виджеты и раскладывает их по контейнерам.
     // Старые виджеты заменяются только после успешной сборки новых,
     // поэтому при ошибке в конфиге бар остаётся прежним.
@@ -55,7 +64,7 @@ impl Placer {
         for (pos, specs) in config.elements {
             let mut built_list = Vec::new();
             for spec in specs {
-                built_list.push(Self::widget_assembler(&spec.kind, spec.command)?);
+                built_list.push(self.widget_assembler(&spec.kind, spec.command)?);
             }
             widgets.insert(pos, built_list);
         }
@@ -84,7 +93,7 @@ impl Placer {
     }
 
     // Пересобирает бар, если файл конфига изменился
-    pub fn reload_if_changed(&mut self) {
+    fn reload_if_changed(&mut self) {
         if modified_time(self.parser.config_path()) == self.config_mtime {
             return;
         }
@@ -93,7 +102,7 @@ impl Placer {
         }
     }
 
-    pub fn update_widgets(&mut self) -> Result<()> {
+    fn update_widgets(&mut self) -> Result<()> {
         for widgets in self.widgets.values_mut() {
             for widget in widgets.iter_mut() {
                 let res = match widget {
@@ -110,8 +119,7 @@ impl Placer {
         }
         Ok(())
     }
-
-    pub fn widget_assembler(
+    fn widget_assembler(
         element_type: &ElementType,
         popup: Option<String>,
     ) -> Result<BuiltWidget> {

@@ -93,7 +93,6 @@ impl ActionWidgetTrait for Network {
     }
 
     fn update(&mut self) -> Result<()> {
-        // Только чтение кэша: никаких обращений к D-Bus в главном потоке
         let icon = Self::cached_icon();
         if icon != self.shown_icon {
             self.indicator
