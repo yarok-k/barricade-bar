@@ -23,7 +23,7 @@ rustPlatform.buildRustPackage {
   cargoLock = {
       lockFile = ./Cargo.lock;
       outputHashes = {
-        "barricade-sdk-0.1.0" = "sha256-ApbFYynXEYX8BLvgD02cSXLCMmOazkXzAD1zXh4GSbQ=";
+        "barricade-sdk-0.1.0" = "sha256-Uk/aejnNznYlr7ahtn83/yNmbTTvx6gBGtHIvLIleuA=";
       };
     };
 
