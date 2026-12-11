@@ -1,7 +1,7 @@
 use gtk::prelude::*;
 use std::cell::RefCell;
 use std::rc::Rc;
-use crate::lib::placer::Placer;
+use crate::widgets::widget_collector::Placer;
 use barricade_sdk::widget_manage::parcer::ElementPos;
 use barricade_sdk::window_manage::ui::UiTemplate;
 use barricade_sdk::widget_manage::widget::WidgetTrait;
