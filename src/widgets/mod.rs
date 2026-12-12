@@ -1,5 +1,2 @@
-pub mod clock;
-pub mod layout;
-pub mod audio;
-pub mod network;
-pub mod battery;
+pub mod collectable_widgets;
+pub mod widget_collector;

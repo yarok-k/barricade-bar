@@ -1,5 +1,5 @@
 use gtk::prelude::*;
-use crate::widgets::{
+use crate::widgets::collectable_widgets::{
     audio::Audio,
     clock::Clock,
     layout::Layout,

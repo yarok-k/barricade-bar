@@ -6,13 +6,12 @@ use gtk::prelude::*;
 
 use crate::lib::element::BuiltWidget;
 use barricade_sdk::widget_manage::widget::{WidgetTrait, ActionWidgetTrait};
-
-use crate::widgets::battery::Battery;
-use crate::widgets::network::Network;
-use crate::widgets::{
+use crate::widgets::collectable_widgets::{
     clock::Clock,
     audio::Audio,
     layout::Layout,
+    network::Network,
+    battery::Battery,
 };
 use barricade_sdk::widget_manage::parcer::{modified_time, ElementType,ElementPos, Parser};
 
