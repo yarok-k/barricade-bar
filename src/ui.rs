@@ -36,8 +36,8 @@ impl UiTemplate for Ui {
             (ElementPos::Right, &right_container),
         ];
         let placer = Placer::new(&containers)?;
-        // управление таймерами
 
+        // управление таймерами
         let timeout_structs: Vec<Rc<RefCell<dyn WidgetTrait>>> = vec![
             Rc::new(RefCell::new(placer)) as Rc<RefCell<dyn WidgetTrait>>,];
         Self::add_timeout(500, timeout_structs);

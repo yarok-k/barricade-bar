@@ -2,11 +2,12 @@
 
 <div align="center" style="margin-bottom: 20px;">
 
-[English](README_EN.md) | [Русский](README_RU.md)
+[English](README.md) | [Русский](README_RU.md)
 
 </div>
 
 Status bar for the [niri](https://github.com/YaLTeR/niri) Wayland compositor, built with Rust, GTK 3 and Layer Shell.
+built in barricade-sdk elements (https://github.com/yarok-k/barricade-sdk)
 
 ## Description
 
