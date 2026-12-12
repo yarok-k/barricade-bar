@@ -323,7 +323,7 @@ dependencies = [
 [[package]]
 name = "barricade-sdk"
 version = "0.1.0"
-source = "git+https://github.com/yarok-k/barricade-sdk.git?branch=master#187f8c572dbeaee4bc4d638acb6b69c6c8229ae5"
+source = "git+https://github.com/yarok-k/barricade-sdk.git?branch=master#693ef1452743d630aec480fa96187ccf5f0fd133"
 dependencies = [
  "anyhow",
  "clap 4.6.7",
